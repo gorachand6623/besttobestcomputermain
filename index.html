@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEST TO BEST COMPUTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="contact-info">
+            <span><i class="fa-solid fa-location-dot"></i> Barbad, Dhanbad (828109)</span>
+            <span><i class="fa-solid fa-phone"></i> +91 6204339748</span>
+        </div>
+        <div id="userAccountSection">
+            <button id="loginOpenBtn" class="account-btn"><i class="fa-solid fa-user"></i> Login / Register</button>
+            <div id="userLoggedInProfile" style="display: none;">
+                <span id="userEmailDisplay"></span>
+                <button id="myOrdersShowBtn" class="account-btn"><i class="fa-solid fa-box-open"></i> My Orders</button>
+                <button id="logoutUserBtn" class="account-btn logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <h1>BEST TO BEST COMPUTER</h1>
+        </div>
+        <ul id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#tracking">Track Order</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-btn" id="menuBtn">
+            <i class="fa-solid fa-bars" id="bar"></i>
+        </div>
+    </nav>
+
+    <!-- Main Website Container -->
+    <div id="mainContainer">
+        
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="maintext">
+                <span class="badge"><i class="fa-solid fa-shield-halved"></i> Trusted Digital & Printing Hub</span>
+                <h1>Welcome to <span>BEST TO BEST COMPUTER</span></h1>
+                <p>Barbad, Dhanbad (828109) | Prop: Gorachand Mandal<br>Fast Online CSC Services, PAN Card, Voter ID, Photo Print, Xerox, Banner, Pamphlet, Bill Book & Calendar Printing.</p>
+                <div class="hero-btns">
+                    <a href="#services">Explore Services</a>
+                    <a href="#tracking">Track Your Order</a>
+                </div>
+            </div>
+            <div class="mainimg">
+                <img src="i/1.jpg" alt="Best To Best Computer">
+            </div>
+        </section>
+
+        <!-- Services Section (Dynamic Grid) -->
+        <section id="services">
+            <div class="heading">
+                <span>Services</span>
+                <h2>Our Services</h2>
+                <p>Select any service below to calculate price and place an online order.</p>
+            </div>
+            <div class="services-grid" id="servicesGrid">
+                <p class="loading-text">Loading services...</p>
+            </div>
+        </section>
+
+        <!-- Track Order Section (Moved Lower) -->
+        <section id="tracking" class="track-section">
+            <div class="heading">
+                <span>Live Status</span>
+                <h2>Track Your Order Status</h2>
+                <p>Enter your Tracking ID (e.g. BTB-XXXXXX) to check live progress.</p>
+            </div>
+            <div class="track-input-group">
+                <input type="text" id="trackInput" placeholder="ENTER TRACKING ID (E.G. BTB-A1B2C3)">
+                <button onclick="trackOrder()" id="trackBtn">Track</button>
+            </div>
+            <div id="trackResult"></div>
+        </section>
+
+        <!-- Customer Reviews -->
+        <section id="reviews">
+            <div class="heading">
+                <span>Testimonials</span>
+                <h2>Customer Reviews</h2>
+                <p>What our happy customers say about our services.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Flex banner aur pamphlet printing ki quality bahut hi badhiya hai. Time par delivery mili aur rate bhi ekdam sahi hai."</p>
+                    <div class="client-info">
+                        <strong>Rajesh Kumar</strong>
+                        <span>Local Business Owner</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"PAN card correction aur online CSC ka kaam bina kisi pareshani ke turant ho gaya. Barbad Dhanbad ka sabse bharosemand center."</p>
+                    <div class="client-info">
+                        <strong>Amit Mahato</strong>
+                        <span>Dhanbad</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="heading">
+                <span>Get In Touch</span>
+                <h2>Request a Callback</h2>
+                <p>Have a custom printing or CSC inquiry? Leave your number.</p>
+            </div>
+            <div class="contact-container">
+                <div class="visit-us">
+                    <h3>Visit Our Center</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Barbad, Dhanbad (828109)</p>
+                    <p><i class="fa-solid fa-phone"></i> +91 6204339748</p>
+                    <p><i class="fa-solid fa-clock"></i> Mon - Sat: 9:00 AM - 8:00 PM</p>
+                    <a href="https://wa.me/916204339748" target="_blank" class="whatsapp-btn"><i class="fa-brands fa-whatsapp"></i> Direct WhatsApp Chat</a>
+                </div>
+                <div class="callback-form">
+                    <form id="callbackForm">
+                        <div class="form-group">
+                            <label>Your Name *</label>
+                            <input type="text" id="names" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number *</label>
+                            <input type="tel" id="number" required placeholder="Enter WhatsApp number">
+                        </div>
+                        <button type="submit" class="submit-order-btn"><i class="fa-solid fa-paper-plane"></i> Send Callback Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 BEST TO BEST COMPUTER | Prop: Gorachand Mandal | Call/whatsapp: +91 6204339748</p>
+        </footer>
+
+    </div>
+
+    <!-- Booking / Item Details Page -->
+    <div id="itemPage" class="hidden-page">
+        <button id="backBtn" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Services</button>
+        <div class="product-view">
+            <div class="product-img">
+                <img id="itemImg" src="" alt="Service Image">
+            </div>
+            <div class="product-details">
+                <h2 id="itemTitle">Loading...</h2>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="rate-label">Base Rate: <span id="itemRate">₹0</span></p>
+                <div class="quantity-selector">
+                    <label>Quantity / Units:</label>
+                    <input type="number" id="itemQty" value="1" min="1">
+                </div>
+                <div class="total-price">
+                    <span>Estimated Total:</span>
+                    <strong id="totalPrice">₹0</strong>
+                </div>
+                <button id="buyBtn" class="action-btn-primary"><i class="fa-solid fa-cart-shopping"></i> Proceed to Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 style="border:none; margin-bottom: 5px;">Complete Your Order</h2>
+            <p id="modalSummary" style="font-size: 13px; color: #0284c7; font-weight: 600; margin-bottom: 15px;"></p>
+            
+            <div class="form-group">
+                <label>Your Full Name *</label>
+                <input type="text" id="custName" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label>Mobile / WhatsApp Number *</label>
+                <input type="tel" id="custNum" placeholder="10 digit mobile number" required>
+            </div>
+            <div class="form-group">
+                <label>Village / Full Address *</label>
+                <input type="text" id="custAddress" placeholder="Enter your address" required>
+            </div>
+            <div class="form-group">
+                <label>Payment Mode</label>
+                <select id="payMethod">
+                    <option value="Cash at Shop">Cash at Shop</option>
+                    <option value="UPI / Online Payment">UPI / Online Payment</option>
+                </select>
+            </div>
+            <button id="submitOrder" class="submit-modal-btn">Confirm & Place Order</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-box text-align: center;">
+            <div style="font-size: 50px; color: #10b981; margin-bottom: 10px;"><i class="fa-solid fa-circle-check"></i></div>
+            <h2 style="border:none; margin-bottom: 10px;">Order Placed Successfully!</h2>
+            <p style="color: #475569; font-size: 14px; margin-bottom: 15px;">Save this Tracking ID to check your order status anytime:</p>
+            <div style="background: #f1f5f9; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                <span style="font-size: 22px; font-weight: 700; color: #0284c7; letter-spacing: 2px;" id="generatedTrackingId">BTB-XXXXXX</span>
+            </div>
+            <button onclick="copyTrackingId()" class="copy-btn"><i class="fa-solid fa-copy"></i> Copy Tracking ID</button>
+            <button id="closeSuccessModal" class="done-btn">Done</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login / Register / Forgot Password) -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeAuthModal">&times;</button>
+            <div id="loginFormContainer">
+                <h2 style="border:none; margin-bottom: 5px;">Customer Login</h2>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Login to view your saved orders.</p>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 15px;">
+                    <a href="#" id="forgotPassSwitch" style="color: #0284c7; text-decoration: none;">Forgot Password?</a>
+                </div>
+                <button id="loginSubmitBtn" class="submit-modal-btn">Login</button>
+                <div style="text-align: center; margin-top: 15px; font-size: 13px;">
+                    Don't have an account? <a href="#" id="registerSwitch" style="color: #0284c7; font-weight: 600;">Register Free</a>
+                </div>
+            </div>
+
+            <div id="registerFormContainer" style="display: none;">
+                <h2 style="border:none; margin-bottom: 5px;">Create Account</h2>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Sign up to track all your orders easily.</p>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="At least 6 characters" required>
+                </div>
+                <button id="registerSubmitBtn" class="submit-modal-btn">Register Account</button>
+                <div style="text-align: center; margin-top: 15px; font-size: 13px;">
+                    Already have an account? <a href="#" id="loginSwitch" style="color: #0284c7; font-weight: 600;">Login here</a>
+                </div>
+            </div>
+
+            <div id="forgotFormContainer" style="display: none;">
+                <h2 style="border:none; margin-bottom: 5px;">Reset Password</h2>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Enter your email to receive a password reset link.</p>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="forgotEmail" placeholder="your@email.com" required>
+                </div>
+                <button id="forgotSubmitBtn" class="submit-modal-btn">Send Reset Email</button>
+                <div style="text-align: center; margin-top: 15px; font-size: 13px;">
+                    <a href="#" id="backToLoginSwitch" style="color: #0284c7; font-weight: 600;"><i class="fa-solid fa-arrow-left"></i> Back to Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div class="modal-overlay" id="myOrdersModal">
+        <div class="modal-box" style="max-width: 700px; width: 90%;">
+            <button class="close-modal" id="closeMyOrdersModal">&times;</button>
+            <h2 style="border:none; margin-bottom: 5px;"><i class="fa-solid fa-box-open"></i> My Orders</h2>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Live status of all orders placed by your account.</p>
+            <div id="myOrdersList" style="max-height: 400px; overflow-y: auto;">
+                <p style="text-align: center; padding: 20px;">Loading your orders...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
